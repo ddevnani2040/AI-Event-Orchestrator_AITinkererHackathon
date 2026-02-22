@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bouncer - Pool Comparison</title>
+    <link rel="stylesheet" href="/static/compare.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="compare-header">
+        <div class="compare-header-left">
+            <h1>POOL COMPARISON</h1>
+            <a href="/">&larr; Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-bar">
+        <input type="text" id="search-input" class="search-input" placeholder="Search attendees...">
+        <span class="ticks-label">Ticks:</span>
+        <input type="number" id="ticks-input" class="ticks-input" value="10" min="1" max="50">
+        <button id="simulate-btn" class="btn btn-simulate" onclick="runComparison()">Simulate</button>
+    </div>
+
+    <!-- Three-column layout -->
+    <div class="compare-layout">
+        <!-- Pool A -->
+        <div class="pool-panel pool-a">
+            <div class="pool-title">POOL A</div>
+            <div class="metrics-panel" id="metrics-a">
+                <div class="metrics-empty">Run simulation to see predictions</div>
+            </div>
+            <div class="pool-count" id="pool-a-count">0 people</div>
+            <div class="pool-list" id="pool-a-list"></div>
+        </div>
+
+        <!-- Available (center) -->
+        <div class="available-panel">
+            <div class="available-title">ALL ATTENDEES (<span id="available-count">0</span>)</div>
+            <div class="available-list" id="available-list"></div>
+        </div>
+
+        <!-- Pool B -->
+        <div class="pool-panel pool-b">
+            <div class="pool-title">POOL B</div>
+            <div class="metrics-panel" id="metrics-b">
+                <div class="metrics-empty">Run simulation to see predictions</div>
+            </div>
+            <div class="pool-count" id="pool-b-count">0 people</div>
+            <div class="pool-list" id="pool-b-list"></div>
+        </div>
+    </div>
+
+    <script src="/static/compare.js"></script>
+</body>
+</html>

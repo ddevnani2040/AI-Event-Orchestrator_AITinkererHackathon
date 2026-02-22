@@ -1,0 +1,51 @@
+{
+  "event_type": "ai_meetup",
+  "event_description": "AI Tinkerers Meetup -- a gathering of ML researchers, engineers, founders, and enthusiasts discussing cutting-edge AI topics.",
+  "ideal_room_size": 20,
+  "max_capacity": 30,
+  "seed_attendees": ["1", "2", "3", "4", "5"],
+  "min_meaningful_size": 5,
+  "base_weights": {
+    "w_topic": 0.25,
+    "w_interaction": 0.35,
+    "w_goal": 0.25,
+    "w_crowd": 0.15
+  },
+  "influence_ranks": {
+    "ml_researcher": 0.85,
+    "ai_safety_researcher": 0.90,
+    "senior_engineer": 0.70,
+    "principal_engineer": 0.75,
+    "staff_engineer": 0.70,
+    "tech_journalist": 0.60,
+    "founder_ceo": 0.50,
+    "vc_investor": 0.30,
+    "product_manager": 0.40,
+    "junior_developer": 0.20,
+    "community_organizer": 0.40,
+    "data_scientist": 0.55,
+    "research_scientist": 0.80,
+    "phd_student": 0.45,
+    "intern": 0.15,
+    "indie_hacker": 0.35,
+    "devops_engineer": 0.30,
+    "design_lead": 0.25,
+    "solutions_architect": 0.30,
+    "vp_engineering": 0.60
+  },
+  "topic_categories": [
+    "LLMs in Production",
+    "AI Safety & Alignment",
+    "Open Source Models",
+    "Agent Frameworks",
+    "RAG vs Fine-tuning",
+    "Multimodal AI",
+    "Model Optimization",
+    "AI Ethics & Governance",
+    "Foundation Models",
+    "Reinforcement Learning"
+  ],
+  "exit_threshold_sustained": 0.2,
+  "exit_threshold_immediate": 0.1,
+  "exit_patience_ticks": 5
+}

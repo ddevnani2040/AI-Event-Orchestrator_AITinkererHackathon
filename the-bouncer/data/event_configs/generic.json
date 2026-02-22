@@ -1,0 +1,48 @@
+{
+  "event_type": "generic",
+  "ideal_room_size": 15,
+  "max_capacity": 25,
+  "seed_attendees": [],
+  "min_meaningful_size": 5,
+  "base_weights": {
+    "w_topic": 0.20,
+    "w_interaction": 0.35,
+    "w_goal": 0.30,
+    "w_crowd": 0.15
+  },
+  "influence_ranks": {
+    "senior_engineer": 0.60,
+    "founder_ceo": 0.65,
+    "ml_researcher": 0.60,
+    "product_manager": 0.50,
+    "vc_investor": 0.55,
+    "tech_journalist": 0.55,
+    "community_organizer": 0.50,
+    "junior_developer": 0.25,
+    "data_scientist": 0.50,
+    "design_lead": 0.45,
+    "vp_engineering": 0.60,
+    "indie_hacker": 0.40,
+    "phd_student": 0.35,
+    "intern": 0.20,
+    "solutions_architect": 0.45,
+    "devops_engineer": 0.40,
+    "recruiter": 0.30,
+    "startup_advisor": 0.55,
+    "angel_investor": 0.50,
+    "research_scientist": 0.55
+  },
+  "topic_categories": [
+    "Technology Trends",
+    "Career Development",
+    "Industry News",
+    "Side Projects",
+    "Team Building",
+    "Work-Life Balance",
+    "Open Source",
+    "Emerging Technologies"
+  ],
+  "exit_threshold_sustained": 0.2,
+  "exit_threshold_immediate": 0.1,
+  "exit_patience_ticks": 5
+}

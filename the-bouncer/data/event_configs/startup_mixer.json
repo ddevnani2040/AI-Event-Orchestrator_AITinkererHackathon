@@ -1,0 +1,50 @@
+{
+  "event_type": "startup_mixer",
+  "ideal_room_size": 25,
+  "max_capacity": 40,
+  "seed_attendees": ["att_004", "att_007", "att_013", "att_034", "att_046"],
+  "min_meaningful_size": 5,
+  "base_weights": {
+    "w_topic": 0.15,
+    "w_interaction": 0.40,
+    "w_goal": 0.30,
+    "w_crowd": 0.15
+  },
+  "influence_ranks": {
+    "founder_ceo": 0.90,
+    "vc_investor": 0.85,
+    "angel_investor": 0.80,
+    "cto": 0.75,
+    "vp_engineering": 0.70,
+    "senior_engineer": 0.50,
+    "product_manager": 0.55,
+    "growth_lead": 0.60,
+    "sales_director": 0.55,
+    "tech_journalist": 0.65,
+    "startup_advisor": 0.70,
+    "ml_researcher": 0.40,
+    "junior_developer": 0.25,
+    "indie_hacker": 0.60,
+    "community_organizer": 0.50,
+    "venture_scout": 0.65,
+    "data_scientist": 0.35,
+    "design_lead": 0.45,
+    "solutions_architect": 0.35,
+    "recruiter": 0.30
+  },
+  "topic_categories": [
+    "Fundraising & Pitching",
+    "Product-Market Fit",
+    "Go-to-Market Strategy",
+    "Technical Hiring",
+    "AI Startup Landscape",
+    "Enterprise Sales",
+    "Open Source Business Models",
+    "Developer Tools Market",
+    "Scaling Engineering Teams",
+    "Exit Strategies"
+  ],
+  "exit_threshold_sustained": 0.2,
+  "exit_threshold_immediate": 0.1,
+  "exit_patience_ticks": 5
+}

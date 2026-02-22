@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bouncer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Header Bar -->
+    <header id="header">
+        <div class="header-left">
+            <h1>THE BOUNCER</h1>
+            <span id="play-state" class="badge badge-paused">PAUSED</span>
+            <span class="header-stat">Tick: <strong id="tick">0</strong></span>
+            <span class="header-stat">Room: <strong id="room-count">0</strong>/<strong id="room-max">60</strong></span>
+            <span class="header-stat">Queue: <strong id="queue-count">0</strong></span>
+        </div>
+        <div class="header-right">
+            <a href="/map" class="nav-link">Room Map</a>
+            <a href="/compare" class="nav-link">Compare Pools</a>
+            <span id="event-type" class="header-label"></span>
+            <span id="phase-badge" class="badge badge-phase">SETUP</span>
+        </div>
+    </header>
+
+    <!-- Setup Screen (shown before start) -->
+    <div id="setup-screen" class="screen">
+        <div class="setup-card">
+            <h2>Welcome to The Bouncer</h2>
+            <p class="setup-desc">AI-Orchestrated Event Management. Auto-seed your best attendees, watch them mingle, then curate who gets in.</p>
+            <div class="setup-form">
+                <div class="form-row">
+                    <label>Auto-seed top N attendees</label>
+                    <input type="number" id="seed-count" value="30" min="1" max="140">
+                </div>
+                <div class="form-row">
+                    <label>Warmup ticks (~5 min each)</label>
+                    <input type="number" id="warmup-ticks" value="6" min="1" max="20">
+                </div>
+                <div class="form-row">
+                    <label>Max room capacity</label>
+                    <input type="number" id="max-capacity" value="60" min="10" max="200">
+                </div>
+                <button id="start-btn" class="btn btn-start" onclick="startSimulation()">Start Event</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard (shown after start) -->
+    <div id="dashboard" class="screen" style="display:none;">
+        <div class="grid-layout">
+            <!-- LEFT COLUMN: Bouncer Panel -->
+            <div class="panel bouncer-panel">
+                <h2 class="panel-title">NEXT IN QUEUE</h2>
+                <div id="attendee-card" class="attendee-card empty">
+                    <div class="attendee-name" id="att-name">Waiting...</div>
+                    <div class="attendee-detail" id="att-role"></div>
+                    <div class="attendee-detail" id="att-interests"></div>
+                    <div class="attendee-detail" id="att-goals"></div>
+                    <div class="attendee-detail" id="att-style"></div>
+                </div>
+
+                <h3 class="section-title" id="addition-title" style="display:none">WHAT THEY ADD</h3>
+                <div id="addition-text" class="addition-text"></div>
+
+                <h3 class="section-title" id="scores-title" style="display:none">SCORES</h3>
+                <div id="scores-section" class="scores-section" style="display:none">
+                    <div class="score-row">
+                        <span class="score-label">Fit</span>
+                        <div class="score-bar"><div class="score-fill" id="score-fit"></div></div>
+                        <span class="score-value" id="score-fit-val"></span>
+                    </div>
+                    <div class="score-row">
+                        <span class="score-label">Diversity</span>
+                        <div class="score-bar"><div class="score-fill" id="score-div"></div></div>
+                        <span class="score-value" id="score-div-val"></span>
+                    </div>
+                    <div class="score-row">
+                        <span class="score-label">Influence</span>
+                        <div class="score-bar"><div class="score-fill" id="score-inf"></div></div>
+                        <span class="score-value" id="score-inf-val"></span>
+                    </div>
+                    <div class="score-row">
+                        <span class="score-label">Room Need</span>
+                        <div class="score-bar"><div class="score-fill" id="score-need"></div></div>
+                        <span class="score-value" id="score-need-val"></span>
+                    </div>
+                    <div class="score-total">
+                        <span>TOTAL: <strong id="score-total-val"></strong></span>
+                        <span id="recommendation" class="recommendation"></span>
+                    </div>
+                </div>
+
+                <div id="bouncer-actions" class="bouncer-actions" style="display:none">
+                    <button class="btn btn-admit" onclick="doAdmit()" title="Keyboard: A">ADMIT</button>
+                    <button class="btn btn-reject" onclick="doReject()" title="Keyboard: R">REJECT</button>
+                </div>
+
+                <div id="bouncer-step-indicator" class="step-indicator"></div>
+            </div>
+
+            <!-- RIGHT COLUMN: Room Info -->
+            <div class="right-column">
+                <!-- Room Health -->
+                <div class="panel room-health-panel">
+                    <h2 class="panel-title">ROOM HEALTH</h2>
+                    <div class="health-row">
+                        <span class="health-label">Satisfaction</span>
+                        <div class="health-bar"><div class="health-fill" id="health-sat"></div></div>
+                        <span class="health-value" id="health-sat-val">50%</span>
+                    </div>
+                    <div class="health-row">
+                        <span class="health-label">Crowd Energy</span>
+                        <div class="health-bar"><div class="health-fill energy-fill" id="health-energy"></div></div>
+                        <span class="health-value" id="health-energy-val">0%</span>
+                    </div>
+                    <div class="health-meta">
+                        <span>Vibe: <strong id="vibe-state" class="vibe-warming">COLD</strong></span>
+                        <span>Exits: <strong id="exit-count">0</strong></span>
+                        <span>At-risk: <strong id="at-risk-count">0</strong></span>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-value" id="m-convo-ratio">0%</div>
+                            <div class="metric-label">In Conversation</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value warning" id="m-idle-ratio">0%</div>
+                            <div class="metric-label">Idle (3+ ticks)</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="m-convo-quality">0%</div>
+                            <div class="metric-label">Avg Convo Quality</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="m-contact-rate">0%</div>
+                            <div class="metric-label">Contact Exchange Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- People in Room -->
+                <div class="panel people-panel">
+                    <h2 class="panel-title">PEOPLE IN THE ROOM (<span id="people-count">0</span>)</h2>
+                    <div id="people-list" class="people-list"></div>
+                </div>
+
+                <!-- Conversations -->
+                <div class="panel convos-panel">
+                    <h2 class="panel-title">CONVERSATIONS</h2>
+                    <div id="convo-list" class="convo-list"></div>
+                </div>
+
+                <!-- Orchestrator + DJ + Predictions -->
+                <div class="panel intel-panel">
+                    <h2 class="panel-title">ORCHESTRATOR SAYS</h2>
+                    <div id="orchestrator-notes" class="intel-text">Waiting for simulation...</div>
+
+                    <h3 class="section-title">DJ / TOPIC MANAGEMENT</h3>
+                    <div id="dj-info" class="intel-text">No topic set yet.</div>
+
+                    <h3 class="section-title">AGENT PREDICTIONS</h3>
+                    <div id="predictions" class="predictions-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Log -->
+        <div class="panel log-panel">
+            <h2 class="panel-title">EVENT LOG</h2>
+            <div id="event-log" class="event-log"></div>
+        </div>
+    </div>
+
+    <!-- Keyboard hints -->
+    <div id="keyboard-hints" class="keyboard-hints" style="display:none">
+        <span><kbd>A</kbd> Admit</span>
+        <span><kbd>R</kbd> Reject</span>
+        <span><kbd>Space</kbd> Play/Pause</span>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

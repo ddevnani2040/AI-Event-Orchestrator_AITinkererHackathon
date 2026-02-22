@@ -1,0 +1,164 @@
+/* Bouncer Screen Styles */
+
+BouncerScreen {
+    layout: grid;
+    grid-size: 2 3;
+    grid-columns: 1fr 1fr;
+    grid-rows: auto 1fr auto;
+    grid-gutter: 1;
+}
+
+/* Header bar spans full width */
+#bouncer-header {
+    column-span: 2;
+    height: 3;
+    background: $accent;
+    color: $text;
+    text-align: center;
+    padding: 0 2;
+    text-style: bold;
+}
+
+#bouncer-header .title {
+    text-style: bold;
+}
+
+/* Left column: profile + reaction */
+#profile-panel {
+    border: solid $primary;
+    padding: 1 2;
+    min-height: 10;
+}
+
+#profile-panel .panel-title {
+    text-style: bold;
+    color: $text;
+    margin-bottom: 1;
+}
+
+#profile-name {
+    text-style: bold;
+    color: $accent;
+    text-size: 2;
+}
+
+#profile-title {
+    color: $text-muted;
+}
+
+#profile-details {
+    margin-top: 1;
+}
+
+/* Right column: perceived addition + scores */
+#scoring-panel {
+    border: solid $primary;
+    padding: 1 2;
+    min-height: 10;
+}
+
+#scoring-panel .panel-title {
+    text-style: bold;
+    color: $text;
+    margin-bottom: 1;
+}
+
+#perceived-addition {
+    color: $success;
+    margin-bottom: 1;
+    padding: 1;
+    border: dashed $success;
+}
+
+/* Reaction panel */
+#reaction-panel {
+    border: solid $warning;
+    padding: 1 2;
+}
+
+#reaction-panel .panel-title {
+    text-style: bold;
+    color: $warning;
+}
+
+#camera-status {
+    color: $warning;
+    text-style: italic;
+}
+
+#vibe-score {
+    text-style: bold;
+    margin-top: 1;
+}
+
+/* Score bars */
+.score-row {
+    height: 1;
+    margin: 0;
+}
+
+.score-label {
+    width: 18;
+    text-align: right;
+    padding-right: 1;
+}
+
+.score-bar {
+    width: 1fr;
+}
+
+.score-value {
+    width: 6;
+    text-align: right;
+}
+
+#total-score {
+    text-style: bold;
+    margin-top: 1;
+    padding: 1;
+    text-align: center;
+    border: heavy $accent;
+}
+
+#recommendation {
+    text-style: bold;
+    text-align: center;
+    padding: 1;
+}
+
+.admit {
+    color: $success;
+    background: $success 20%;
+}
+
+.reject {
+    color: $error;
+    background: $error 20%;
+}
+
+/* Footer bar */
+#bouncer-footer {
+    column-span: 2;
+    height: 3;
+    background: $surface;
+    color: $text-muted;
+    text-align: center;
+    padding: 0 2;
+    border-top: solid $primary;
+}
+
+/* Queue info */
+#queue-info {
+    color: $text-muted;
+    text-style: italic;
+    margin-top: 1;
+}
+
+/* Empty state */
+#empty-state {
+    column-span: 2;
+    text-align: center;
+    color: $text-muted;
+    padding: 4;
+    text-style: italic;
+}

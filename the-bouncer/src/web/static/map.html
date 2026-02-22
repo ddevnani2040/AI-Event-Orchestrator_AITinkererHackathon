@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bouncer - Room Map</title>
+    <link rel="stylesheet" href="/static/map.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="map-header">
+        <div class="map-header-left">
+            <h1>ROOM MAP</h1>
+            <a href="/">&larr; Dashboard</a>
+            <span class="header-stat">Tick: <strong id="tick">0</strong></span>
+            <span class="header-stat">Room: <strong id="room-count">0</strong>/<strong id="room-max">60</strong></span>
+        </div>
+        <span id="vibe-badge" class="badge badge-vibe">COLD</span>
+    </div>
+
+    <!-- Canvas -->
+    <div class="map-canvas-container">
+        <canvas id="room-canvas"></canvas>
+        <div id="tooltip" class="map-tooltip">
+            <div class="tooltip-name" id="tip-name"></div>
+            <div class="tooltip-detail" id="tip-title"></div>
+            <div class="tooltip-detail" id="tip-satisfaction"></div>
+            <div class="tooltip-detail" id="tip-mood"></div>
+            <div class="tooltip-detail" id="tip-status"></div>
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="map-legend">
+        <div class="legend-item"><span class="legend-dot green"></span> Engaged (sat &gt; 0.5)</div>
+        <div class="legend-item"><span class="legend-dot yellow"></span> Moderate (0.3-0.5)</div>
+        <div class="legend-item"><span class="legend-dot orange"></span> Wallflower (idle 3+)</div>
+        <div class="legend-item"><span class="legend-dot red"></span> At-risk (sat &lt; 0.3)</div>
+        <div class="legend-item"><span class="legend-dot ring"></span> In conversation</div>
+        <div class="legend-item"><span class="legend-dot green large"></span> Extrovert</div>
+        <div class="legend-item"><span class="legend-dot green small"></span> Introvert</div>
+    </div>
+
+    <script src="/static/map.js"></script>
+</body>
+</html>

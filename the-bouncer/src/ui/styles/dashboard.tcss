@@ -1,0 +1,205 @@
+/* Event Dashboard Styles */
+
+EventDashboard {
+    layout: grid;
+    grid-size: 2 4;
+    grid-columns: 1fr 2fr;
+    grid-rows: auto 1fr 1fr auto;
+    grid-gutter: 1;
+}
+
+/* Header bar spans full width */
+#dashboard-header {
+    column-span: 2;
+    height: 3;
+    background: $accent;
+    color: $text;
+    text-align: center;
+    padding: 0 2;
+    text-style: bold;
+}
+
+/* Room panel -- left top */
+#room-panel {
+    border: solid $primary;
+    padding: 1 2;
+    overflow-y: auto;
+}
+
+#room-panel .panel-title {
+    text-style: bold;
+    color: $text;
+    margin-bottom: 1;
+}
+
+.agent-entry {
+    height: 1;
+}
+
+.agent-happy {
+    color: $success;
+}
+
+.agent-neutral {
+    color: $warning;
+}
+
+.agent-at-risk {
+    color: $error;
+}
+
+/* Conversations panel -- right top */
+#conversations-panel {
+    border: solid $primary;
+    padding: 1 2;
+    overflow-y: auto;
+}
+
+#conversations-panel .panel-title {
+    text-style: bold;
+    color: $text;
+    margin-bottom: 1;
+}
+
+.conversation-entry {
+    margin-bottom: 1;
+}
+
+.conversation-topic {
+    color: $text-muted;
+    text-style: italic;
+}
+
+/* Metrics panel -- left bottom */
+#metrics-panel {
+    border: solid $primary;
+    padding: 1 2;
+}
+
+#metrics-panel .panel-title {
+    text-style: bold;
+    color: $text;
+    margin-bottom: 1;
+}
+
+.metric-row {
+    height: 1;
+}
+
+.metric-label {
+    width: 22;
+    text-align: right;
+    padding-right: 1;
+    color: $text-muted;
+}
+
+.metric-value {
+    text-style: bold;
+}
+
+#satisfaction-bar {
+    margin-top: 1;
+}
+
+/* Orchestrator notes + Step Inspector -- right bottom */
+#orchestrator-panel {
+    border: solid $primary;
+    padding: 1 2;
+    overflow-y: auto;
+}
+
+#orchestrator-panel .panel-title {
+    text-style: bold;
+    color: $text;
+    margin-bottom: 1;
+}
+
+#orchestrator-notes {
+    color: $text;
+    padding: 1;
+    border: dashed $warning;
+}
+
+/* Step inspector area */
+#inspector-panel {
+    row-span: 1;
+    border: solid $accent;
+    padding: 1 2;
+    overflow-y: auto;
+}
+
+#inspector-panel .panel-title {
+    text-style: bold;
+    color: $accent;
+    margin-bottom: 1;
+}
+
+#agent-selector {
+    width: 100%;
+    margin-bottom: 1;
+}
+
+#reasoning-trace {
+    overflow-y: auto;
+    padding: 1;
+    border: dashed $primary;
+}
+
+.trace-phase {
+    margin-bottom: 1;
+}
+
+.trace-phase-name {
+    text-style: bold;
+    color: $accent;
+}
+
+.trace-step {
+    padding-left: 2;
+    color: $text-muted;
+}
+
+/* Footer bar */
+#dashboard-footer {
+    column-span: 2;
+    height: 3;
+    background: $surface;
+    color: $text-muted;
+    text-align: center;
+    padding: 0 2;
+    border-top: solid $primary;
+}
+
+/* Satisfaction color coding */
+.satisfaction-high {
+    color: $success;
+}
+
+.satisfaction-mid {
+    color: $warning;
+}
+
+.satisfaction-low {
+    color: $error;
+}
+
+/* Vibe state indicators */
+.vibe-cold {
+    color: #6699cc;
+}
+
+.vibe-warming {
+    color: #ffcc00;
+}
+
+.vibe-buzzing {
+    color: $success;
+}
+
+.vibe-cooling {
+    color: $warning;
+}
+
+.vibe-dead {
+    color: $error;
+}
